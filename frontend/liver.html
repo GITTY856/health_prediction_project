@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liver Disease Assessment - Disease Detection App</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="liver.css">
+</head>
+<body>
+  <!-- ---------- Navigation ---------- -->
+  <nav>
+    <a class="nav-item" href="index.html">Home</a>
+    <a class="nav-item" data-page="services">Services</a>
+    <a class="nav-item" data-page="disease">Disease</a>
+    <a class="nav-item" data-page="help">Help</a>
+  </nav>
+
+  <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+
+  <div class="disease-container">
+    <div class="disease-header">
+      <h1>Liver Disease Assessment</h1>
+      <p>Liver Function Evaluation and Disease Prediction</p>
+    </div>
+
+    <form id="liver-form" class="disease-form">
+      <!-- Basic Information Section -->
+      <div class="form-section">
+        <h3>Basic Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="liver-age">Age:</label>
+            <input type="number" id="liver-age" placeholder="Enter age" required min="1" max="120">
+          </div>
+          <div class="form-group">
+            <label for="liver-gender">Gender:</label>
+            <select id="liver-gender" required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liver Function Tests Section -->
+      <div class="form-section">
+        <h3>Liver Function Tests</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="liver-total-bilirubin">Total Bilirubin (mg/dL):</label>
+            <input type="number" id="liver-total-bilirubin" placeholder="Total Bilirubin" step="0.01" required min="0">
+          </div>
+          <div class="form-group">
+            <label for="liver-direct-bilirubin">Direct Bilirubin (mg/dL):</label>
+            <input type="number" id="liver-direct-bilirubin" placeholder="Direct Bilirubin" step="0.01" required min="0">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="liver-alkaline-phosphotase">Alkaline Phosphotase (IU/L):</label>
+            <input type="number" id="liver-alkaline-phosphotase" placeholder="Alkaline Phosphotase" required min="0">
+          </div>
+          <div class="form-group">
+            <label for="liver-alamine-aminotransferase">Alamine Aminotransferase (ALT) (IU/L):</label>
+            <input type="number" id="liver-alamine-aminotransferase" placeholder="ALT" required min="0">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="liver-aspartate-aminotransferase">Aspartate Aminotransferase (AST) (IU/L):</label>
+            <input type="number" id="liver-aspartate-aminotransferase" placeholder="AST" required min="0">
+          </div>
+          <div class="form-group">
+            <label for="liver-total-protiens">Total Proteins (g/dL):</label>
+            <input type="number" id="liver-total-protiens" placeholder="Total Proteins" step="0.01" required min="0">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="liver-albumin">Albumin (g/dL):</label>
+            <input type="number" id="liver-albumin" placeholder="Albumin" step="0.01" required min="0">
+          </div>
+          <div class="form-group">
+            <label for="liver-albumin-globulin-ratio">Albumin and Globulin Ratio:</label>
+            <input type="number" id="liver-albumin-globulin-ratio" placeholder="A/G Ratio" step="0.01" required min="0">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="submit-btn">Predict Liver Disease</button>
+        <button type="reset" class="clear-btn">Clear Form</button>
+      </div>
+    </form>
+
+    <div id="liver-results" class="results-section" style="display: none;">
+      <h3>Prediction Results</h3>
+      <div class="result-card">
+        <h4 id="liver-result-text">Result: </h4>
+        <p id="liver-recommendation"></p>
+        <div class="result-details">
+          <h5>Liver Function Analysis:</h5>
+          <ul id="liver-analysis"></ul>
+        </div>
+        <p class="doctor-info">Recommended Doctor: <strong>Hepatologist (Liver Specialist)</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="liver.js"></script>
+</body>
+</html>

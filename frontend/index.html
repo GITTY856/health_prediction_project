@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disease Detection App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ---------- Navigation ---------- -->
+  <nav>
+    <a class="nav-item active" data-page="home">Home</a>
+    <a class="nav-item" data-page="services">Services</a>
+    <a class="nav-item" data-page="disease">Disease</a>
+    <a class="nav-item" data-page="help">Help</a>
+  </nav>
+
+  <!-- ---------- Main Container ---------- -->
+  <div class="main-container">
+    <!-- ---------- Left Section ---------- -->
+    <div class="left-section">
+      <h2>Patient Details</h2>
+      <label for="name">Name:</label>
+      <input type="text" id="name" placeholder="Enter patient name">
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" placeholder="Enter age">
+
+      <label for="weight">Weight (kg):</label>
+      <input type="number" id="weight" placeholder="Enter weight">
+
+      <label for="gender">Gender:</label>
+      <select id="gender">
+        <option value="">Select gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <!-- ---------- Right Scrollable Disease Section ---------- -->
+    <section class="scroll-section content-area ">
+      <div class="grid-item" data-organ="liver" onclick="window.location.href='liver.html'">
+        <img src="images/liver.png" alt="Liver">
+        <p>Liver</p>
+      </div>
+
+      <!-- In the scroll-section of index.html, make sure this exists -->
+<div class="grid-item" data-organ="kidney" onclick="window.location.href='kidney.html'">
+  <img src="images/kidney.png" alt="Kidney Disease">
+  <p>Kidney Disease</p>
+</div>
+
+      <div class="grid-item" data-disease="diabetes" onclick="window.location.href='diabetes.html'">
+        <img src="images/diabetes-test.png" alt="Diabetes">
+        <p>Diabetes</p>
+      </div>
+
+      <div class="grid-item" data-disease="heart" onclick="window.location.href='heart.html'">
+        <img src="images/heart.png" alt="Heart Disease">
+        <p>Heart Disease</p>
+      </div>
+
+      <div class="grid-item" data-disease="copd" onclick="window.location.href='copd.html'">
+        <img src="images/lungs.png" alt="COPD">
+        <p>COPD</p>
+      </div>
+
+      <div class="grid-item" data-disease="viral" onclick="window.location.href='disease.html'">
+        <img src="images/virus.png" alt="Viral Disease">
+        <p>Viral Disease</p>
+      </div>
+      
+      <div class="grid-item" data-disease="pancreas" onclick="window.location.href='pancreas.html'">
+        <img src="images/pancreas.png" alt="Pancreas">
+        <p>Pancreas</p>
+      </div>
+      
+      <div class="grid-item" data-disease="brain" onclick="window.location.href='stroke.html'">
+        <img src="images/brain.png" alt="Brain Stroke">
+        <p>Brain Stroke</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

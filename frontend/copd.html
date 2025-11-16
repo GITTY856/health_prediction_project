@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COPD Assessment - Disease Detection App</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="copd.css">
+</head>
+<body>
+  <!-- ---------- Navigation ---------- -->
+  <nav>
+    <a class="nav-item" href="index.html">Home</a>
+    <a class="nav-item" data-page="services">Services</a>
+    <a class="nav-item" data-page="disease">Disease</a>
+    <a class="nav-item" data-page="help">Help</a>
+  </nav>
+
+  <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+
+  <div class="disease-container">
+    <div class="disease-header">
+      <h1>COPD Assessment</h1>
+      <p>Chronic Obstructive Pulmonary Disease Evaluation</p>
+    </div>
+
+    <form id="copd-form" class="disease-form">
+      <!-- Basic Information Section -->
+      <div class="form-section">
+        <h3>Basic Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="copd-age">AGE:</label>
+            <input type="number" id="copd-age" placeholder="Enter age" required min="1" max="120">
+          </div>
+          <div class="form-group">
+            <label for="copd-gender">Gender:</label>
+            <select id="copd-gender" required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="copd-smoking">Smoking Status:</label>
+            <select id="copd-smoking" required>
+              <option value="">Select status</option>
+              <option>Never</option>
+              <option>Former</option>
+              <option>Current</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="copd-packhistory">Pack History (years):</label>
+            <input type="number" id="copd-packhistory" placeholder="Pack years" step="0.1" required min="0">
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical Measurements Section -->
+      <div class="form-section">
+        <h3>Medical Measurements</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="copd-mwt1">MWT1 (meters):</label>
+            <input type="number" id="copd-mwt1" placeholder="MWT1 distance" step="0.1" required min="0">
+          </div>
+          <div class="form-group">
+            <label for="copd-mwt2">MWT2 (meters):</label>
+            <input type="number" id="copd-mwt2" placeholder="MWT2 distance" step="0.1" required min="0">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="copd-mwt1best">MWT1 Best (meters):</label>
+            <input type="number" id="copd-mwt1best" placeholder="Best MWT1" step="0.1" required min="0">
+          </div>
+          <div class="form-group">
+            <label for="copd-fev1">FEV1 (L):</label>
+            <input type="number" id="copd-fev1" placeholder="FEV1 value" step="0.01" required min="0">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="copd-fev1pred">FEV1 Predicted (%):</label>
+            <input type="number" id="copd-fev1pred" placeholder="FEV1 predicted %" step="0.1" required min="0" max="100">
+          </div>
+          <div class="form-group">
+            <label for="copd-fvc">FVC (L):</label>
+            <input type="number" id="copd-fvc" placeholder="FVC value" step="0.01" required min="0">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="copd-fvcpred">FVC Predicted (%):</label>
+            <input type="number" id="copd-fvcpred" placeholder="FVC predicted %" step="0.1" required min="0" max="100">
+          </div>
+          <div class="form-group">
+            <label for="copd-agequartiles">Age Quartiles:</label>
+            <select id="copd-agequartiles" required>
+              <option value="">Select quartile</option>
+              <option>Q1</option>
+              <option>Q2</option>
+              <option>Q3</option>
+              <option>Q4</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical Scores Section -->
+      <div class="form-section">
+        <h3>Medical Scores</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="copd-cat">CAT Score (0-40):</label>
+            <input type="number" id="copd-cat" placeholder="CAT score" required min="0" max="40">
+          </div>
+          <div class="form-group">
+            <label for="copd-had">HAD Score:</label>
+            <input type="number" id="copd-had" placeholder="HAD score" required min="0">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="copd-sgrq">SGRQ Score:</label>
+            <input type="number" id="copd-sgrq" placeholder="SGRQ score" step="0.1" required min="0">
+          </div>
+          <div class="form-group">
+            <label for="copd-copd">COPD Status:</label>
+            <select id="copd-copd" required>
+              <option value="">Select status</option>
+              <option>Yes</option>
+              <option>No</option>
+              <option>Unknown</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical Conditions Section -->
+      <div class="form-section">
+        <h3>Medical Conditions</h3>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="copd-diabetes"> Diabetes
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="copd-muscular"> Muscular Issues
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="copd-hypertension"> Hypertension
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="copd-atrialfib"> Atrial Fibrillation
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="copd-ihd"> IHD (Ischemic Heart Disease)
+          </label>
+        </div>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="submit-btn">Predict COPD Severity</button>
+        <button type="reset" class="clear-btn">Clear Form</button>
+      </div>
+    </form>
+
+    <div id="copd-results" class="results-section" style="display: none;">
+      <h3>Prediction Results</h3>
+      <div class="result-card">
+        <h4 id="copd-severity-result">Severity: </h4>
+        <p id="copd-recommendation"></p>
+        <p class="doctor-info">Recommended Doctor: <strong>Pulmonologist (Lung Specialist)</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="copd.js"></script>
+</body>
+</html>

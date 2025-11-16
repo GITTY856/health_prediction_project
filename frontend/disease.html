@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disease Prediction - Rural Healthcare</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="disease.css">
+</head>
+<body>
+  <!-- ---------- Navigation ---------- -->
+  <nav>
+    <a class="nav-item" href="index.html">Home</a>
+    <a class="nav-item" data-page="services">Services</a>
+    <a class="nav-item" data-page="disease">Disease</a>
+    <a class="nav-item" data-page="help">Help</a>
+  </nav>
+
+  <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+
+  <div class="disease-container">
+    <div class="disease-header">
+      <h1>Multi-Disease Prediction</h1>
+      <p>Rural Healthcare - Symptom-Based Disease Detection</p>
+    </div>
+
+    <form id="disease-form" class="disease-form">
+      <!-- Symptoms Section -->
+      <div class="form-section">
+        <h3>Symptoms Checklist</h3>
+        <p class="section-description">Select all symptoms you are currently experiencing:</p>
+        
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="symptom-fever"> Fever
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="symptom-cough"> Cough
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="symptom-headache"> Headache
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="symptom-fatigue"> Fatigue
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="symptom-nausea"> Nausea
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="symptom-chest-pain"> Chest Pain
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="symptom-shortness"> Shortness of Breath
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="symptom-confusion"> Confusion/Dizziness
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="symptom-swelling"> Swelling in Legs
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="symptom-vision"> Vision Problems
+          </label>
+        </div>
+      </div>
+
+      <!-- Additional Information -->
+      <div class="form-section">
+        <h3>Additional Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="disease-age">Age:</label>
+            <input type="number" id="disease-age" placeholder="Enter age" min="1" max="120">
+          </div>
+          <div class="form-group">
+            <label for="disease-duration">Symptom Duration (days):</label>
+            <input type="number" id="disease-duration" placeholder="How many days?" min="1" max="365">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="disease-severity">Symptom Severity:</label>
+            <select id="disease-severity">
+              <option value="">Select severity</option>
+              <option>Mild</option>
+              <option>Moderate</option>
+              <option>Severe</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="submit-btn">Predict Disease</button>
+        <button type="reset" class="clear-btn">Clear Form</button>
+      </div>
+    </form>
+
+    <div id="disease-results" class="results-section" style="display: none;">
+      <h3>Prediction Results</h3>
+      <div class="result-card">
+        <h4 id="disease-result-text">Predicted Condition: </h4>
+        <div class="urgency-indicator" id="urgency-indicator">
+          <span class="urgency-label" id="urgency-label"></span>
+        </div>
+        <div class="treatment-info">
+          <h5>Recommended Treatment:</h5>
+          <p id="disease-treatment"></p>
+        </div>
+        <div class="result-details">
+          <h5>Symptom Analysis:</h5>
+          <ul id="disease-analysis"></ul>
+        </div>
+        <p class="doctor-info" id="doctor-recommendation"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="disease.js"></script>
+</body>
+</html>

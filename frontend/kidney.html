@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kidney Disease Assessment - Disease Detection App</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="kidney.css">
+</head>
+<body>
+  <!-- ---------- Navigation ---------- -->
+  <nav>
+    <a class="nav-item" href="index.html">Home</a>
+    <a class="nav-item" data-page="services">Services</a>
+    <a class="nav-item" data-page="disease">Disease</a>
+    <a class="nav-item" data-page="help">Help</a>
+  </nav>
+
+  <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+
+  <div class="disease-container">
+    <div class="disease-header">
+      <h1>Kidney Disease Assessment</h1>
+      <p>Chronic Kidney Disease (CKD) Risk Evaluation</p>
+    </div>
+
+    <form id="kidney-form" class="disease-form">
+      <!-- Basic Information Section -->
+      <div class="form-section">
+        <h3>Basic Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-age">Age:</label>
+            <input type="number" id="kidney-age" placeholder="Enter age" required min="1" max="120">
+          </div>
+          <div class="form-group">
+            <label for="kidney-bp">Blood Pressure (mm/Hg):</label>
+            <input type="number" id="kidney-bp" placeholder="Systolic BP" required min="50" max="250">
+          </div>
+        </div>
+      </div>
+
+      <!-- Urine Analysis Section -->
+      <div class="form-section">
+        <h3>Urine Analysis</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-sg">Specific Gravity:</label>
+            <input type="number" id="kidney-sg" placeholder="1.005-1.030" step="0.001" required min="1.000" max="1.050">
+          </div>
+          <div class="form-group">
+            <label for="kidney-al">Albumin (0-5):</label>
+            <input type="number" id="kidney-al" placeholder="0-5 scale" required min="0" max="5">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-su">Sugar (0-5):</label>
+            <input type="number" id="kidney-su" placeholder="0-5 scale" required min="0" max="5">
+          </div>
+          <div class="form-group">
+            <label for="kidney-rbc">Red Blood Cells:</label>
+            <select id="kidney-rbc" required>
+              <option value="">Select</option>
+              <option>normal</option>
+              <option>abnormal</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-pc">Pus Cells:</label>
+            <select id="kidney-pc" required>
+              <option value="">Select</option>
+              <option>normal</option>
+              <option>abnormal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="kidney-pcc">Pus Cell Clumps:</label>
+            <select id="kidney-pcc" required>
+              <option value="">Select</option>
+              <option>notpresent</option>
+              <option>present</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-ba">Bacteria:</label>
+            <select id="kidney-ba" required>
+              <option value="">Select</option>
+              <option>notpresent</option>
+              <option>present</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blood Tests Section -->
+      <div class="form-section">
+        <h3>Blood Tests</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-bgr">Blood Glucose Random (mg/dL):</label>
+            <input type="number" id="kidney-bgr" placeholder="Glucose level" required min="0" max="500">
+          </div>
+          <div class="form-group">
+            <label for="kidney-bu">Blood Urea (mg/dL):</label>
+            <input type="number" id="kidney-bu" placeholder="Urea level" required min="0" max="200">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-sc">Serum Creatinine (mg/dL):</label>
+            <input type="number" id="kidney-sc" placeholder="Creatinine level" step="0.01" required min="0" max="10">
+          </div>
+          <div class="form-group">
+            <label for="kidney-sod">Sodium (mEq/L):</label>
+            <input type="number" id="kidney-sod" placeholder="Sodium level" required min="100" max="160">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-pot">Potassium (mEq/L):</label>
+            <input type="number" id="kidney-pot" placeholder="Potassium level" step="0.1" required min="2.0" max="7.0">
+          </div>
+          <div class="form-group">
+            <label for="kidney-hemo">Hemoglobin (g/dL):</label>
+            <input type="number" id="kidney-hemo" placeholder="Hemoglobin level" step="0.1" required min="5" max="20">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-pcv">Packed Cell Volume:</label>
+            <input type="number" id="kidney-pcv" placeholder="PCV percentage" required min="20" max="60">
+          </div>
+          <div class="form-group">
+            <label for="kidney-wc">White Blood Cell Count (cells/cumm):</label>
+            <input type="number" id="kidney-wc" placeholder="WBC count" required min="2000" max="20000">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-rc">Red Blood Cell Count (millions/cmm):</label>
+            <input type="number" id="kidney-rc" placeholder="RBC count" step="0.1" required min="2.0" max="7.0">
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical History Section -->
+      <div class="form-section">
+        <h3>Medical History</h3>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="kidney-htn"> Hypertension
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="kidney-dm"> Diabetes Mellitus
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="kidney-cad"> Coronary Artery Disease
+          </label>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-appet">Appetite:</label>
+            <select id="kidney-appet" required>
+              <option value="">Select</option>
+              <option>good</option>
+              <option>poor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="kidney-pe">Pedal Edema:</label>
+            <select id="kidney-pe" required>
+              <option value="">Select</option>
+              <option>no</option>
+              <option>yes</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kidney-ane">Anemia:</label>
+            <select id="kidney-ane" required>
+              <option value="">Select</option>
+              <option>no</option>
+              <option>yes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="submit-btn">Predict Kidney Disease Risk</button>
+        <button type="reset" class="clear-btn">Clear Form</button>
+      </div>
+    </form>
+
+    <div id="kidney-results" class="results-section" style="display: none;">
+      <h3>Prediction Results</h3>
+      <div class="result-card">
+        <h4 id="kidney-result-text">Result: </h4>
+        <p id="kidney-recommendation"></p>
+        <div class="result-details">
+          <h5>Kidney Function Analysis:</h5>
+          <ul id="kidney-analysis"></ul>
+        </div>
+        <p class="doctor-info">Recommended Doctor: <strong>Nephrologist (Kidney Specialist)</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="kidney.js"></script>
+</body>
+</html>

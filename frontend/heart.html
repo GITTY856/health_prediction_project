@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Disease Assessment - Disease Detection App</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="heart.css">
+</head>
+<body>
+  <!-- ---------- Navigation ---------- -->
+  <nav>
+    <a class="nav-item" href="index.html">Home</a>
+    <a class="nav-item" data-page="services">Services</a>
+    <a class="nav-item" data-page="disease">Disease</a>
+    <a class="nav-item" data-page="help">Help</a>
+  </nav>
+
+  <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+
+  <div class="disease-container">
+    <div class="disease-header">
+      <h1>Heart Disease Assessment</h1>
+      <p>Cardiovascular Disease Risk Evaluation</p>
+    </div>
+
+    <form id="heart-form" class="disease-form">
+      <!-- Basic Information Section -->
+      <div class="form-section">
+        <h3>Basic Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="heart-age">Age:</label>
+            <input type="number" id="heart-age" placeholder="Enter age" required min="1" max="120">
+          </div>
+          <div class="form-group">
+            <label for="heart-sex">Sex:</label>
+            <select id="heart-sex" required>
+              <option value="">Select gender</option>
+              <option>M</option>
+              <option>F</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical Measurements Section -->
+      <div class="form-section">
+        <h3>Medical Measurements</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="heart-resting-bp">Resting Blood Pressure (mm/Hg):</label>
+            <input type="number" id="heart-resting-bp" placeholder="Resting BP" required min="50" max="250">
+          </div>
+          <div class="form-group">
+            <label for="heart-cholesterol">Cholesterol (mg/dL):</label>
+            <input type="number" id="heart-cholesterol" placeholder="Cholesterol level" required min="100" max="600">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="heart-fasting-bs">Fasting Blood Sugar (mg/dL):</label>
+            <input type="number" id="heart-fasting-bs" placeholder="Fasting BS" required min="50" max="300">
+          </div>
+          <div class="form-group">
+            <label for="heart-max-hr">Max Heart Rate (bpm):</label>
+            <input type="number" id="heart-max-hr" placeholder="Max HR" required min="60" max="220">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="heart-oldpeak">Oldpeak (ST Depression):</label>
+            <input type="number" id="heart-oldpeak" placeholder="ST depression" step="0.1" required min="0" max="10">
+          </div>
+        </div>
+      </div>
+
+      <!-- Cardiac Symptoms Section -->
+      <div class="form-section">
+        <h3>Cardiac Symptoms & Tests</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="heart-chest-pain">Chest Pain Type:</label>
+            <select id="heart-chest-pain" required>
+              <option value="">Select type</option>
+              <option>TA</option>
+              <option>ATA</option>
+              <option>NAP</option>
+              <option>ASY</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="heart-resting-ecg">Resting ECG:</label>
+            <select id="heart-resting-ecg" required>
+              <option value="">Select result</option>
+              <option>Normal</option>
+              <option>ST</option>
+              <option>LVH</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="heart-exercise-angina">Exercise Angina:</label>
+            <select id="heart-exercise-angina" required>
+              <option value="">Select</option>
+              <option>Y</option>
+              <option>N</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="heart-st-slope">ST Slope:</label>
+            <select id="heart-st-slope" required>
+              <option value="">Select slope</option>
+              <option>Up</option>
+              <option>Flat</option>
+              <option>Down</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="submit-btn">Predict Heart Disease Risk</button>
+        <button type="reset" class="clear-btn">Clear Form</button>
+      </div>
+    </form>
+
+    <div id="heart-results" class="results-section" style="display: none;">
+      <h3>Prediction Results</h3>
+      <div class="result-card">
+        <h4 id="heart-result-text">Result: </h4>
+        <p id="heart-recommendation"></p>
+        <div class="result-details">
+          <h5>Cardiac Risk Analysis:</h5>
+          <ul id="heart-analysis"></ul>
+        </div>
+        <p class="doctor-info">Recommended Doctor: <strong>Cardiologist (Heart Specialist)</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="heart.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pancreatic Disease Assessment - Disease Detection App</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pancreas.css">
+</head>
+<body>
+  <!-- ---------- Navigation ---------- -->
+  <nav>
+    <a class="nav-item" href="index.html">Home</a>
+    <a class="nav-item" data-page="services">Services</a>
+    <a class="nav-item" data-page="disease">Disease</a>
+    <a class="nav-item" data-page="help">Help</a>
+  </nav>
+
+  <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+
+  <div class="disease-container">
+    <div class="disease-header">
+      <h1>Pancreatic Disease Assessment</h1>
+      <p>Pancreatic Health Risk Evaluation</p>
+    </div>
+
+    <form id="pancreas-form" class="disease-form">
+      <!-- Basic Information Section -->
+      <div class="form-section">
+        <h3>Basic Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pancreas-age">Age:</label>
+            <input type="number" id="pancreas-age" placeholder="Enter age" required min="1" max="120">
+          </div>
+          <div class="form-group">
+            <label for="pancreas-sex">Sex:</label>
+            <select id="pancreas-sex" required>
+              <option value="">Select gender</option>
+              <option value="1">Male</option>
+              <option value="0">Female</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smoking History Section -->
+      <div class="form-section">
+        <h3>Smoking History</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pancreas-cig-stat">Smoking Status:</label>
+            <select id="pancreas-cig-stat" required>
+              <option value="">Select status</option>
+              <option value="0">Never Smoked</option>
+              <option value="1">Former Smoker</option>
+              <option value="2">Current Smoker</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pancreas-pack-years">Pack Years:</label>
+            <input type="number" id="pancreas-pack-years" placeholder="Pack years" step="0.1" required min="0" max="100">
+          </div>
+        </div>
+      </div>
+
+      <!-- Medication Usage Section -->
+      <div class="form-section">
+        <h3>Medication Usage</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pancreas-asp">Aspirin Usage:</label>
+            <select id="pancreas-asp" required>
+              <option value="">Select</option>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pancreas-ibup">Ibuprofen Usage:</label>
+            <select id="pancreas-ibup" required>
+              <option value="">Select</option>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical History Section -->
+      <div class="form-section">
+        <h3>Medical History</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pancreas-diabetes-f">Diabetes History:</label>
+            <select id="pancreas-diabetes-f" required>
+              <option value="">Select</option>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pancreas-gallblad-f">Gallbladder Disease History:</label>
+            <select id="pancreas-gallblad-f" required>
+              <option value="">Select</option>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pancreas-liver-comorbidity">Liver Comorbidity:</label>
+            <select id="pancreas-liver-comorbidity" required>
+              <option value="">Select</option>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- BMI History Section -->
+      <div class="form-section">
+        <h3>Body Mass Index (BMI) History</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pancreas-bmi-curr">Current BMI (kg/m²):</label>
+            <input type="number" id="pancreas-bmi-curr" placeholder="Current BMI" step="0.1" required min="15" max="50">
+          </div>
+          <div class="form-group">
+            <label for="pancreas-bmi-20">BMI at Age 20 (kg/m²):</label>
+            <input type="number" id="pancreas-bmi-20" placeholder="BMI at 20" step="0.1" required min="15" max="50">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pancreas-bmi-50">BMI at Age 50 (kg/m²):</label>
+            <input type="number" id="pancreas-bmi-50" placeholder="BMI at 50" step="0.1" required min="15" max="50">
+          </div>
+        </div>
+      </div>
+
+      <!-- Family History Section -->
+      <div class="form-section">
+        <h3>Family History</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pancreas-panc-fh">Pancreatic Disease Family History:</label>
+            <select id="pancreas-panc-fh" required>
+              <option value="">Select</option>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pancreas-fh-cancer">Family Cancer History:</label>
+            <select id="pancreas-fh-cancer" required>
+              <option value="">Select</option>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="submit-btn">Predict Pancreatic Disease Risk</button>
+        <button type="reset" class="clear-btn">Clear Form</button>
+      </div>
+    </form>
+
+    <div id="pancreas-results" class="results-section" style="display: none;">
+      <h3>Prediction Results</h3>
+      <div class="result-card">
+        <h4 id="pancreas-result-text">Result: </h4>
+        <p id="pancreas-probability"></p>
+        <p id="pancreas-recommendation"></p>
+        <div class="result-details">
+          <h5>Risk Factor Analysis:</h5>
+          <ul id="pancreas-analysis"></ul>
+        </div>
+        <p class="doctor-info">Recommended Doctor: <strong>Gastroenterologist or Hepatologist</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="pancreas.js"></script>
+</body>
+</html>
